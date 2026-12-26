@@ -1,0 +1,182 @@
+{
+  "revision": "a72d6f619059a2eec380a3888480eb7bf708cd4b",
+  "sha256": {
+    "Portal_rodent.csv": "6fee8dcd0c80648bdf812fad0c73c9389c555dc40e9692cc232e60f8d5a7a279",
+    "Portal_rodent_species.csv": "0496f3bba78cc347bc0ab1464303e9ddad5a4dc20914d3a6861ab844dd30dce1",
+    "Portal_rodent_trapping.csv": "8da7baff405c278f3e3685de3face102cdd04c5f2aea4e70d8962e49cb8c9b57",
+    "Portal_rodent_datanotes.csv": "b436b860f760135155dfd2e8deb0544cae840d0f63cbf1bacbfa3b75ad9bd5d8"
+  },
+  "portal_sha256": "51cb3bcf856126cbbf67cddd3585c8e7c4380597342e182e2edaa660271ea1e5",
+  "candidate_pairs": 22,
+  "rejected_periods": {
+    "461": [
+      "unresolved species"
+    ],
+    "463": [
+      "unresolved species"
+    ],
+    "479": [
+      "note 6"
+    ],
+    "483": [
+      "unresolved species"
+    ]
+  },
+  "summary": {
+    "comparisons": [
+      {
+        "id": "P449-P462",
+        "before": "2016-05",
+        "after": "2017-05",
+        "shared": 10,
+        "earlier_only": 3,
+        "later_only": 3
+      },
+      {
+        "id": "P452-P465",
+        "before": "2016-08",
+        "after": "2017-08",
+        "shared": 7,
+        "earlier_only": 3,
+        "later_only": 2
+      },
+      {
+        "id": "P453-P466",
+        "before": "2016-09",
+        "after": "2017-09",
+        "shared": 7,
+        "earlier_only": 2,
+        "later_only": 1
+      },
+      {
+        "id": "P454-P467",
+        "before": "2016-10",
+        "after": "2017-10",
+        "shared": 8,
+        "earlier_only": 1,
+        "later_only": 5
+      },
+      {
+        "id": "P455-P468",
+        "before": "2016-11",
+        "after": "2017-11",
+        "shared": 9,
+        "earlier_only": 2,
+        "later_only": 2
+      },
+      {
+        "id": "P460-P472",
+        "before": "2017-03",
+        "after": "2018-03",
+        "shared": 6,
+        "earlier_only": 5,
+        "later_only": 1
+      },
+      {
+        "id": "P462-P474",
+        "before": "2017-05",
+        "after": "2018-05",
+        "shared": 7,
+        "earlier_only": 6,
+        "later_only": 1
+      },
+      {
+        "id": "P465-P477",
+        "before": "2017-08",
+        "after": "2018-08",
+        "shared": 7,
+        "earlier_only": 2,
+        "later_only": 0
+      },
+      {
+        "id": "P466-P478",
+        "before": "2017-09",
+        "after": "2018-09",
+        "shared": 7,
+        "earlier_only": 1,
+        "later_only": 1
+      },
+      {
+        "id": "P468-P480",
+        "before": "2017-11",
+        "after": "2018-11",
+        "shared": 6,
+        "earlier_only": 5,
+        "later_only": 1
+      },
+      {
+        "id": "P473-P484",
+        "before": "2018-04",
+        "after": "2019-04",
+        "shared": 5,
+        "earlier_only": 4,
+        "later_only": 1
+      },
+      {
+        "id": "P474-P485",
+        "before": "2018-05",
+        "after": "2019-05",
+        "shared": 7,
+        "earlier_only": 1,
+        "later_only": 0
+      },
+      {
+        "id": "P475-P486",
+        "before": "2018-06",
+        "after": "2019-06",
+        "shared": 7,
+        "earlier_only": 2,
+        "later_only": 0
+      },
+      {
+        "id": "P476-P487",
+        "before": "2018-07",
+        "after": "2019-07",
+        "shared": 5,
+        "earlier_only": 1,
+        "later_only": 2
+      },
+      {
+        "id": "P477-P488",
+        "before": "2018-08",
+        "after": "2019-08",
+        "shared": 6,
+        "earlier_only": 1,
+        "later_only": 1
+      },
+      {
+        "id": "P480-P492",
+        "before": "2018-11",
+        "after": "2019-11",
+        "shared": 5,
+        "earlier_only": 2,
+        "later_only": 2
+      }
+    ],
+    "panel_count": 16,
+    "distinct_periods": 25,
+    "surveyed_plot_periods": 600,
+    "no_target_detections": 54,
+    "presences": 1229,
+    "species": [
+      "BA",
+      "DM",
+      "DO",
+      "DS",
+      "NA",
+      "OL",
+      "OT",
+      "PB",
+      "PE",
+      "PF",
+      "PH",
+      "PL",
+      "PM",
+      "PP",
+      "RF",
+      "RM",
+      "RO",
+      "SH"
+    ]
+  }
+}

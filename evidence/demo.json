@@ -1,0 +1,29 @@
+{
+  "n": 24,
+  "taxa": 8,
+  "fixed": [],
+  "direction": "up",
+  "stable": 24,
+  "work": {
+    "patterns": 17,
+    "peak": 1492,
+    "transitions": 13008
+  },
+  "full": {
+    "earlier": 6,
+    "later": 7,
+    "shared": 5,
+    "loss": 1,
+    "gain": 2
+  },
+  "halfOrMinimum": {
+    "k": 12,
+    "total": "2704156",
+    "down": "841410",
+    "same": "977490",
+    "up": "885256",
+    "empty": "0",
+    "distance": 0.345428917474
+  },
+  "agreement90": 24
+}

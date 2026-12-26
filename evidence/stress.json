@@ -1,0 +1,14 @@
+{
+  "node": "v24.22.3",
+  "platform": "linux",
+  "ms": 44.5,
+  "peakKiB": 45568,
+  "plots": 96,
+  "taxa": 17,
+  "work": {
+    "patterns": 8,
+    "peak": 405,
+    "transitions": 12480
+  },
+  "middle": "6435067013866298908421603100"
+}
