@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>PlotEcho · Paired survey explorer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap row">
+<div class="brand"><svg aria-hidden="true" width="42" height="42" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 25Q-1 12 14 5T38 18Q42 35 26 38T4 25Z"/><path d="M10 23Q7 13 17 10Q31 6 33 22Q34 33 23 33T10 23Z"/><path d="M16 21Q14 15 21 15T28 22Q27 29 21 27T16 21Z"/><path d="M21 21 35 37"/></svg>PlotEcho</div>
+<div class="actions"><span class="local" data-zh="本机计算">Local analysis</span><button id="lang" lang="zh-CN">简体中文</button></div>
+</div></header>
+<main class="wrap">
+<div class="top row">
+<div><div class="eyebrow" data-zh="生态监测　/　配对样地">FIELD ECOLOGY　/　PAIRED PLOTS</div>
+<h1 data-zh="少查几块样地，结论会变吗？">Would fewer plots change the result?</h1>
+<p data-zh="两期保留相同的样地，比较各期合并记录到的物种数。">Keep the same plots in both surveys. Compare how many distinct taxa each survey recorded across them.</p></div>
+<div class="tools">
+<label for="source" data-zh="选择调查记录">Survey comparison</label>
+<div class="actions"><select id="source"></select><button id="import" class="primary" data-zh="导入 CSV">Import CSV</button></div>
+<input type="file" id="file" accept=".csv" hidden>
+</div></div>
+<details id="guide"><summary data-zh="数据要求与计算方式">Input format and method</summary>
+<div class="how"><pre>plot,fixed,earlier,later
+A1,0,DM OT,DM
+A2,1,-,OT PP</pre>
+<p data-zh="UTF-8 文件，每个样地一行，1 表示两期必选。物种编码区分大小写，以单个空格分隔。用 - 表示调查过但无记录。未调查的样地请整行排除。最多 96 块样地、128 种、800,000 字节。NA 是有效编码。">Use plain UTF-8. One row per paired plot, 1 for fixed. Separate case-sensitive codes by a single space. Use - for a surveyed zero. Exclude unvisited plots entirely. Up to 96 plots, 128 taxa and 800,000 bytes. NA is a valid code.</p>
+<p data-zh="每种规模下，所有包含必选样地的组合等可能。杰卡德距离为只在一期出现的种类数除以并集种类数。空并集计入持平，不计入平均距离。复杂样本可能超出精确计算上限。">At each size, all subsets containing the fixed plots have equal weight. Jaccard distance is the fraction of pooled taxa seen in only one period. Empty unions count as ties and are excluded from mean Jaccard distance. Complex panels can exceed exact search limits.</p></div></details>
+<button hidden id="recover" data-zh="恢复上次计算">Restore previous analysis</button>
+<div id="busy" role="status">Computing paired subsets…</div><div id="error" role="alert" hidden></div>
+<div id="result" hidden>
+<section class="visual">
+<div class="graph">
+<div class="row"><div><div class="eyebrow" id="sample"></div><h2 data-zh="物种记录数的变化方向">Direction of richness change</h2></div>
+<div class="overall"><small data-zh="全部样地">All plots</small><b id="full"></b></div></div>
+<div class="legend"><span><i class="up"></i><span data-zh="增加">Increase</span></span><span><i class="same"></i><span data-zh="持平">Tie</span></span><span><i class="down"></i><span data-zh="减少">Decrease</span></span></div>
+<div class="plot">
+<div class="yaxis" aria-hidden="true"><span>100%</span><span>50%</span><span>0%</span></div>
+<div id="bars" aria-label="Plot count / 样地数" role="group"></div></div>
+<div class="axis"><span id="from"></span><span data-zh="保留的配对样地数">Paired plots retained</span><span id="to"></span></div>
+<div class="row line"><p id="floor"></p><label class="ratio"><span data-zh="一致率">Agreement</span><select id="confidence"><option value="80">80%</option><option value="90" selected>90%</option><option value="95">95%</option><option value="100">100%</option></select></label></div>
+</div>
+<div class="focus">
+<div class="row"><label for="k" data-zh="保留样地">Plots retained</label><strong id="quantity"></strong></div>
+<input id="k" type="range" min="1" max="24" value="12">
+<div id="odds" aria-live="polite"></div>
+<div id="distance"></div>
+<button id="drop" data-zh="查看少一块样地时的结果">Test one plot missing</button>
+</div>
+</section>
+<div id="exceptions" role="status" hidden></div>
+<p id="caution"></p>
+<div class="pair">
+<section class="card example">
+<div class="eyebrow" data-zh="核对一个实际组合">INSPECT A SUBSET</div>
+<div class="row"><h2 data-zh="哪些记录变了？">What changed?</h2>
+<select id="outcome" aria-label="Outcome / 结果"></select></div>
+<p id="weight"></p>
+<dl id="species"></dl><div class="row"><button id="prev" data-zh="上一个">Previous</button><span id="page"></span><button id="next" data-zh="下一个">Next</button></div>
+</section>
+<section class="card grid">
+<div class="row"><h2 data-zh="样地组合">Plot membership</h2><button id="reset" data-zh="重置必选">Reset pins</button></div>
+<p data-zh="深色为此例选中。点击编号，把该样地设为所有组合中的必选项，再次点击移除必选。">Filled tiles form the example. Select a plot to require it in every subset. Select again to unpin.</p>
+<div id="tiles"></div><small id="pins"></small>
+</section></div>
+<section id="inclusion" class="card">
+<h2 data-zh="哪些样地对结果影响大？">Which plots matter most?</h2>
+<p id="contrast"></p>
+<details><summary data-zh="逐块比较与全部样地结果的一致率">Compare agreement with and without each plot</summary>
+<div class="scroll" tabindex="0"><table><thead><tr><th data-zh="可选样地">Optional plot</th><th data-zh="包含时">Included</th><th data-zh="不含时">Omitted</th></tr></thead><tbody id="influence"></tbody></table></div>
+</details></section>
+<details id="records" class="card"><summary data-zh="查看输入记录">Inspect paired observations</summary><div class="scroll"><table>
+<thead><tr><th data-zh="样地">Plot</th><th data-zh="前期">Earlier</th><th data-zh="后期">Later</th></tr></thead>
+<tbody id="raw"></tbody></table></div></details>
+<section class="row downloads"><h2 data-zh="下载分析">Export analysis</h2>
+<div class="actions"><button id="panel" data-zh="输入 CSV">Panel CSV</button><button id="curve" data-zh="曲线 CSV">Curve CSV</button><button id="joint" data-zh="组合 CSV">Joint CSV</button><button id="sensitivity" data-zh="敏感性 CSV">Sensitivity CSV</button><button id="report" data-zh="报告 JSON">Report JSON</button></div></section>
+</div></main>
+<footer><div class="wrap row"><p><span data-zh="样例基于美国亚利桑那州 Portal 项目的目标啮齿动物记录。">Examples use target rodent detections from the Portal Project, Arizona.</span> <a href="https://doi.org/10.5281/zenodo.1215988">Weecology · CC0</a></p>
+<a href="https://github.com/loaff123/plotecho" data-zh="源码与验证">Source &amp; verification</a></div></footer>
+<script type="module" src="app.mjs"></script></body></html>
