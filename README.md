@@ -1,5 +1,7 @@
 # PlotEcho
 
+[Explore paired surveys · 在线体验](https://loaff123.github.io/plotecho/)
+
 Across 24 plots near Portal, Arizona, observers recorded six target rodent species in July 2018 and seven in July 2019. Retain the same 12 plots in both surveys and **841,410 of the 2,704,156 possible subsets show a decrease**.
 
 PlotEcho lets a monitoring team check how much a comparison depends on the particular plots retained. It counts each paired subset once, allows mandatory plots, and shows an actual subset behind each combination of shared, earlier-only and later-only counts. You can also compare subsets that include or omit each plot at the same effort.
